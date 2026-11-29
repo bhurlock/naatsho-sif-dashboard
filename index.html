@@ -67,6 +67,7 @@ h1{font:700 32px/1.05 var(--display);margin:0;letter-spacing:.005em;text-wrap:ba
 .top-act .row2{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .brand{display:flex;gap:18px;align-items:center}
 svg.logo{width:132px;height:auto;flex:none}
+.top .disclaim{margin:10px 0 0;padding:7px 10px;border-left:3px solid var(--gold);background:rgba(255,255,255,.07);color:var(--on-navy2);font-size:12.5px;line-height:1.45;max-width:760px}.top .disclaim b{color:var(--on-navy)}
 svg.logo path:not([class]),svg.logo rect{fill:#fff}
 svg.logo .lw{fill:#fff}
 svg.logo .lg{fill:#EFBF04}
@@ -368,6 +369,7 @@ footer p{max-width:110ch;margin:0 0 8px}
     <p class="eyebrow">NAATSHO &middot; National SIF Database</p>
     <h1>State DOT Worker SIF Dashboard</h1>
     <p class="lede">Significant injuries, fatalities and near misses among employees of state DOTs and state toll, turnpike, thruway and bridge authorities, and contractors on their projects, 2015 to present. <b>Publicly reported incidents only. Counts are a floor, and coverage varies by state.</b> Data as of <b id="asof">loading</b>.</p>
+    <p class="disclaim" role="note"><b>About this data:</b> Compiled with AI assistance (Claude, by Anthropic) from public news reports, official agency statements and agency submissions, and classified using the definitions under Methods. Because it is AI-assisted, it may contain errors, omissions or inaccuracies. Verify details independently and do not rely on it as the sole basis for consequential decisions or actions.</p>
   </div></div>
   <div class="top-act">
     <div class="top-links" role="group" aria-label="Take part">
@@ -517,6 +519,8 @@ footer p{max-width:110ch;margin:0 0 8px}
   <p>A national log of significant injuries and fatalities (SIFs) and near misses among workers of state departments of transportation and state toll, turnpike, thruway and bridge authorities, in all 50 states, the District of Columbia and Puerto Rico. Contractors working on those agencies' projects are included and shown as their own group. NAATSHO built it because no national database of these events exists. It is maintained with Claude, an AI system made by Anthropic, under the direction of NAATSHO's database owner, and is checked by state DOT safety professionals.</p>
   <h3>Who is counted</h3>
   <p>Included: on-duty events, medical events on the job, and travel or commuting in a state vehicle. Excluded: municipal and county workers, utility crews, tow operators, police and motorists. Suicides and other mental health events are never searched for and are not shown on this page.</p>
+  <h3>AI assistance</h3>
+  <p>Claude, an AI model made by Anthropic, runs the searches, reads the sources, classifies each incident against the definitions on this page and builds this dashboard and the emails. NAATSHO safety professionals set the rules, review the work, and correct records through the verify form; agencies can confirm or correct their own records. Because the work is AI-assisted, it may contain errors, omissions or inaccuracies. Verify details independently and do not rely on this information as the sole basis for consequential decisions or actions.</p>
   <h3>How incidents are found</h3>
   <ul><li>Four times a day, a check reads news alerts and searches public news and official sources for new incidents from the past 48 hours.</li>
   <li>A state-by-state search covers 2015 to the present. Each state's search depth is shown on the map and in the downloaded file: one pass, one pass plus research leads checked against their sources, or a second, year-by-year pass that also opens official records.</li>
@@ -1304,7 +1308,7 @@ function briefHtml() {
   <div><h2>Leading patterns among ${esc(noun)}</h2><ul>${pats}</ul>
   <h2>Recommended actions to consider</h2><ul>${acts}</ul>
   <h2>Open items a state can close</h2><ul>${G.filter(x => x.rows.length).map(x => `<li>${esc(x.g[1])}: ${fmt(x.rows.length)}</li>`).join("") || "<li>None under these filters.</li>"}</ul></div></div>
-  <div class="b-foot">Publicly reported incidents only. Counts are a floor, are not complete, and coverage varies by state. Recommended actions are considerations based on public facts, not findings of cause or fault. Interactive view: ${esc(shareUrl())} &middot; Verify or correct any record: https://form.jotform.com/263214356341047</div>`;
+  <div class="b-foot">Compiled with AI assistance from public sources and agency submissions; it may contain errors or omissions, so verify details independently before relying on them. Publicly reported incidents only. Counts are a floor, are not complete, and coverage varies by state. Recommended actions are considerations based on public facts, not findings of cause or fault. Interactive view: ${esc(shareUrl())} &middot; Verify or correct any record: https://form.jotform.com/263214356341047</div>`;
 }
 $("printBrief").onclick = () => { let b = $("brief"); if (!b) { b = document.createElement("div"); b.id = "brief"; document.body.appendChild(b); } b.innerHTML = briefHtml();
   try { window.print(); } catch (e) { toast("Printing is blocked here. Open the public dashboard and try again."); } };
