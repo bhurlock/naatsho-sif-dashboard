@@ -916,7 +916,7 @@ function drawActions() {
     const news = V.filter(i => i.cls !== "C").length; if (news) rec.push(news === 1 ? "1 incident rests on news reports alone and awaits an official source." : `${fmt(news)} incidents rest on news reports alone and await an official source.`);
     const open = V.filter(i => i.case === "Under investigation" || i.case === "Pending").length; if (open) rec.push(open === 1 ? "1 case is still open (under investigation or pending)." : `${fmt(open)} cases are still open (under investigation or pending).`); }
   const noName = INC.filter(i => i.sev === "F" && i.date >= "2026-01-01" && inGeo(i.st)).reduce((t, i) => t + Math.max(0, i.n - (i.name || "").split(";").filter(x => x.trim()).length), 0);
-  if (noName) rec.push(noName === 1 ? "1 worker who died in 2026 has no publicly released name on file." : `${fmt(noName)} workers who died in 2026 have no publicly released name on file.`);
+  if (noName) rec.push(noName === 1 ? "1 worker who died since 01-01-2026 has no publicly released name on file." : `${fmt(noName)} workers who died since 01-01-2026 have no publicly released name on file.`);
   X.push(`<div><h3>Strengthen the record</h3><ul>${rec.map(r => `<li>${r}</li>`).join("")}</ul></div>`);
   $("actX").innerHTML = X.join("");
   $("actF").innerHTML = `Considerations drawn from public facts and the ${esc(ADV.source)}. They are not findings of cause or fault, and no cause is stated that the sources do not state. ${esc(ADV.osha)} <a href="${esc(ADV.plans)}" target="_blank" rel="noopener">OSHA State Plan directory</a>.`;
