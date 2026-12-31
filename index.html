@@ -793,7 +793,7 @@ function drawPace() {
   $("pace").innerHTML = `<div><span class="big">${fmt(cur)}</span> <span class="muted">${esc(noun)} through ${mdy(NOW)}</span></div>` +
     (thin ? `<div><span class="pill">Too few cases to judge</span></div>` : `<div><span class="pill ${verdict[1]}">${verdict[0]} of earlier years</span></div>`) +
     `<div class="range" aria-hidden="true"><div class="track"></div><div class="band" style="left:${pos(lo)};width:${(100 * (hi - lo) / max).toFixed(1)}%"></div><div class="avg" style="left:${pos(avg)}"></div><div class="dot" style="left:${pos(cur)}"></div><div class="lab" style="left:${pos(lo)}">${lo}</div><div class="lab" style="left:${pos(hi)}">${hi}</div></div>` +
-    `<div class="kv"><span>${NOWY} to date</span><b>${fmt(cur)}</b><span>Average by this date, 2015 to ${NOWY - 1}</span><b>${avg.toFixed(1)}</b><span>Lowest and highest by this date</span><b>${lo} to ${hi}</b></div>` +
+    `<div class="kv"><span>${NOWY} to date</span><b>${fmt(cur)}</b><span>Average by this date, 2015 to ${NOWY - 1}</span><b>${avg.toFixed(1)}</b><span>Lowest and highest by this date</span><b>${lo} to ${hi}</b>${NOW.slice(5, 7) === "01" ? `<span>${NOWY - 1}, full year</span><b>${fmt(W(L, i => +i.date.slice(0, 4) === NOWY - 1))}</b>` : ""}</div>` +
     `<p class="note" style="margin:4px 0 0">Based on ${searched.length} of ${allIn.length} jurisdiction${allIn.length === 1 ? "" : "s"} searched back to 2015. The dot is ${NOWY}; the bar spans earlier years and the tick marks their average. Recent years are better covered by the press, which can lift ${NOWY} against older years.</p>`;
 }
 
