@@ -5,3 +5,8 @@ Public dashboard of significant injuries and fatalities (SIFs) and near misses a
 Live page: https://bhurlock.github.io/naatsho-sif-dashboard/
 
 Publicly reported incidents only. Counts are not complete and coverage varies by state. The page is rebuilt each morning from the NAATSHO SIF log; please do not edit index.html by hand, because the next refresh replaces it.
+
+
+## Copyright and use
+
+© 2026 NAATSHO. All rights reserved. You may view and share the dashboard and quote its figures with credit to NAATSHO. Copying, republishing or redistributing the dataset or the page, in whole or in part, requires written permission from NAATSHO.
