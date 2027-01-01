@@ -9,4 +9,4 @@ Publicly reported incidents only. Counts are not complete and coverage varies by
 
 ## Copyright and use
 
-© 2026 NAATSHO. All rights reserved. You may view and share the dashboard and quote its figures with credit to NAATSHO. Copying, republishing or redistributing the dataset or the page, in whole or in part, requires written permission from NAATSHO.
+© 2026 Brian J. Hurlock. Developed for and provided to NAATSHO. All rights reserved. You may view and share the dashboard and quote its figures with credit to NAATSHO. Copying, republishing or redistributing the dataset or the page, in whole or in part, requires written permission from Brian J. Hurlock and NAATSHO.
